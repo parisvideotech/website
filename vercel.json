@@ -4,41 +4,35 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "installCommand": "npm install",
-
   "redirects": [
     {
-      "source": "/author/:slug*",
+      "source": "/author/:path(.*)",
       "destination": "/meetups-recents/",
       "permanent": true
     },
     {
-      "source": "/tag/:slug*",
+      "source": "/tag/:path(.*)",
       "destination": "/meetups-recents/",
       "permanent": true
     },
     {
-      "source": "/home-page-new/:slug*",
+      "source": "/home-page-new/:path(.*)",
       "destination": "/",
       "permanent": true
     },
     {
-      "source": "/feed",
+      "source": "/feed/",
       "destination": "/",
       "permanent": true
     },
     {
-      "source": "/feed/:slug*",
+      "source": "/feed/:path(.*)",
       "destination": "/",
       "permanent": true
     },
     {
-      "source": "/comments/feed/:slug*",
+      "source": "/comments/feed/:path(.*)",
       "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/rejoignez-nous",
-      "destination": "/equipe/",
       "permanent": true
     },
     {
@@ -47,8 +41,8 @@
       "permanent": true
     },
     {
-      "source": "/rejoignez-nous/:slug*",
-      "destination": "/equipe/:slug*",
+      "source": "/rejoignez-nous/:path(.*)",
+      "destination": "/equipe/:path",
       "permanent": true
     },
     {
@@ -57,12 +51,21 @@
       "permanent": true
     },
     {
+      "source": "/paris-video-tech-23-all-i-want-for-christmas-is-live-%F0%9F%8E%84/",
+      "destination": "/paris-video-tech-23-all-i-want-for-christmas-is-live/",
+      "permanent": true
+    },
+    {
       "source": "/paris-video-tech-24-pvt-se-met-au-vert-%f0%9f%8c%bf/",
+      "destination": "/paris-video-tech-24-pvt-se-met-au-vert/",
+      "permanent": true
+    },
+    {
+      "source": "/paris-video-tech-24-pvt-se-met-au-vert-%F0%9F%8C%BF/",
       "destination": "/paris-video-tech-24-pvt-se-met-au-vert/",
       "permanent": true
     }
   ],
-
   "headers": [
     {
       "source": "/(.*)",
@@ -98,6 +101,15 @@
       ]
     },
     {
+      "source": "/admin/:path(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'unsafe-eval' 'unsafe-inline' https://identity.netlify.com https://unpkg.com; style-src 'self' 'unsafe-inline' https://unpkg.com; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://identity.netlify.com https://api.netlify.com https://api.github.com https://*.githubusercontent.com; frame-src 'self' https://identity.netlify.com; base-uri 'self'; form-action 'self'; object-src 'none'"
+        }
+      ]
+    },
+    {
       "source": "/_astro/(.*)",
       "headers": [
         {
@@ -116,7 +128,6 @@
       ]
     }
   ],
-
   "cleanUrls": false,
   "trailingSlash": true
 }
